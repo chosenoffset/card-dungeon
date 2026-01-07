@@ -1,0 +1,61 @@
+<div class="board">
+  <header class="board__header">
+    <h1 class="board__title">Dungeon Cards</h1>
+  </header>
+
+  @if ((phase$ | async) === GamePhase.READY) {
+    <div class="board__start">
+      <p class="board__intro">
+        Delve into the dungeon. Flip cards to find treasure, battle monsters,
+        and avoid traps. Find a Joker to escape with your gold!
+      </p>
+      <button class="board__btn board__btn--start" (click)="startGame()">
+        Enter the Dungeon
+      </button>
+    </div>
+  }
+
+  @if ((phase$ | async) === GamePhase.PLAYING) {
+    <app-player-status [player]="(player$ | async)!" [discardCount]="(discardCount$ | async)!"></app-player-status>
+
+    <div class="board__room-info">
+      <span class="board__room-label">Room {{ roomNumber$ | async }}</span>
+      <span class="board__flip-count">
+            Flipped: {{ cardsFlippedThisRoom$ | async }} / 6 required
+          </span>
+    </div>
+
+    <div class="board__message">{{ message$ | async }}</div>
+
+    <div class="board__grid">
+      @for (card of (room$ | async); track $index) {
+        <card
+          [card]="card"
+          (flip)="onFlipCard($event)"
+        ></card>
+      }
+    </div>
+
+    <div class="board__actions">
+      <button
+        class="board__btn"
+        [disabled]="!(canClearRoom$ | async)"
+        (click)="clearRoom()"
+      >
+        Clear Room →
+      </button>
+    </div>
+  }
+
+  @if ((phase$ | async) === GamePhase.ESCAPED || (phase$ | async) === GamePhase.DEAD) {
+    <div class="board__game-over">
+      <h2>Game Over</h2>
+      <p>{{ message$ | async }}</p>
+      <button class="board__btn board__btn--start" (click)="startGame()">
+        Play Again
+      </button>
+    </div>
+  }
+
+  <app-action-modal></app-action-modal>
+</div>

@@ -1,0 +1,77 @@
+@if (pendingAction$ | async; as action) {
+  <div class="overlay">
+    <div class="modal">
+      @if (action.type === 'potion') {
+        <h2 class="modal__title">{{ action.card.getDisplay() }} Potion Found!</h2>
+        <p class="modal__desc">Heals {{ action.card.getValue() }} HP</p>
+        <div class="modal__actions">
+          <button class="modal__btn modal__btn--primary" (click)="usePotion()">
+            Drink Now
+          </button>
+          <button
+            class="modal__btn"
+            (click)="storePotion()"
+            [disabled]="!hasInventorySpace"
+          >
+            Store in Inventory
+          </button>
+        </div>
+        @if (!hasInventorySpace) {
+          <p class="modal__hint">
+            Inventory full!
+          </p>
+        }
+      }
+
+      @if (action.type === 'weapon' && action.weapon) {
+        <h2 class="modal__title">{{ action.card.getDisplay() }} {{ action.weapon.name }}!</h2>
+        <p class="modal__desc">{{ action.weapon.name }} found!</p>
+        <div class="modal__weapon-details">
+          @if (action.weapon.getCombatData().combatBonus) {
+            <p>⚔️ +{{ action.weapon.getCombatData().combatBonus }} to combat rolls</p>
+          }
+          @if (action.weapon.getCombatData().goldBonus) {
+            <p>💰 +{{ action.weapon.getCombatData().goldBonus }} gold per kill</p>
+          }
+          @if (action.weapon.getCombatData().healBonus) {
+            <p>❤️ Heal {{ action.weapon.getCombatData().healBonus }} per kill</p>
+          }
+          @if (action.weapon.getCombatData().trapPenalty) {
+            <p class="modal__warning">
+              ⚠️ Traps deal +{{ action.weapon.getCombatData().trapPenalty }} extra damage
+            </p>
+          }
+        </div>
+        @if ((player$ | async)?.weapon; as currentWeapon) {
+          <p class="modal__current">
+            Current: {{ currentWeapon.name }} (+{{ currentWeapon.getCombatData().combatBonus }})
+          </p>
+        }
+        <div class="modal__actions">
+          <button class="modal__btn modal__btn--primary" (click)="equipWeapon()">
+            Equip
+          </button>
+          <button class="modal__btn" (click)="ignoreWeapon()">
+            Leave It
+          </button>
+        </div>
+      }
+
+      @if (action.type === 'escape') {
+        <h2 class="modal__title">🃏 Joker - Escape Route!</h2>
+        <p class="modal__desc">You found a way out of the dungeon.</p>
+        @if (player$ | async; as player) {
+          <p class="modal__gold">Current Gold: {{ player.gold }}</p>
+          <div class="modal__actions">
+            <button class="modal__btn modal__btn--escape" (click)="escape()">
+              Escape with {{ player.gold }} Gold
+            </button>
+            <button class="modal__btn modal__btn--danger" (click)="continueDelving()">
+              Continue Delving
+            </button>
+          </div>
+        }
+      }
+    </div>
+  </div>
+}

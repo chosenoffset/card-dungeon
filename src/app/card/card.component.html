@@ -1,0 +1,19 @@
+<button
+  class="card"
+  [class.card--face-down]="!card.isFaceUp()"
+  [class.card--hearts]="card.isFaceUp() && card.getSuit() === Suit.HEARTS"
+  [class.card--diamonds]="card.isFaceUp() && card.getSuit() === Suit.DIAMONDS"
+  [class.card--clubs]="card.isFaceUp() && card.getSuit() === Suit.CLUBS"
+  [class.card--spades]="card.isFaceUp() && card.getSuit() === Suit.SPADES"
+  [class.card--joker]="card.isFaceUp() && card.getRank() === Rank.JOKER"
+  [disabled]="card.isFaceUp()"
+  (click)="onFlip()"
+>
+  @if (card.isFaceUp()) {
+    <span class="card__rank">{{ card.getRank() }}</span>
+    <span class="card__suit">{{ SYMBOLS[card.getSuit()] }}</span>
+    <span class="card__type">{{ getTypeLabel() }}</span>
+  } @else {
+    <span class="card__back">?</span>
+  }
+</button>

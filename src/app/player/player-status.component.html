@@ -1,0 +1,74 @@
+  <div class="status">
+    <div class="status__row">
+      <div class="status__health">
+        <span class="status__label">HP</span>
+        <div class="status__bar">
+          <div
+            class="status__bar-fill"
+            [style.width.%]="healthPercent * 100"
+            [class.status__bar-fill--danger]="player.hp <= 5"
+            [class.status__bar-fill--warning]="player.hp > 5 && player.hp <= 10"
+          ></div>
+        </div>
+        <span class="status__value">{{ player.hp }}/{{ player.maxHp }}</span>
+      </div>
+
+      <div class="status__gold">
+        <span class="status__icon">💰</span>
+        <span class="status__gold-value">{{ player.gold }}</span>
+      </div>
+    </div>
+
+    <div class="status__row">
+      <div class="status__weapon">
+        <span class="status__icon">⚔️</span>
+        @if (player.weapon) {
+          <span>
+            {{ player.weapon.name }}
+          </span>
+        } @else {
+          <span class="status__empty">Bare hands</span>
+        }
+      </div>
+
+      <div class="status__debuffs">
+        @if (player.curse > 0) {
+          <span class="status__debuff status__debuff--curse">
+            Curse -{{ player.curse }}
+          </span>
+        }
+
+        @if (player.poison > 0) {
+          <span class="status__debuff status__debuff--poison">
+            Poison ({{ player.poison }})
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="status__inventory">
+      <span class="status__label">Inventory:</span>
+      <div class="status__slots">
+        @for (slot of player.inventory; track $index) {
+          <button
+            class="status__slot"
+            [class.status__slot--empty]="!slot"
+            [disabled]="!slot"
+            (click)="usePotion($index)"
+          >
+            @if (slot) {
+              <span>{{ slot.getDisplay() }}</span>
+            } @else {
+              <span class="status__empty">Empty</span>
+            }
+          </button>
+        }
+
+      </div>
+    </div>
+
+    <div class="status__deck">
+      <span>Deck: {{ deckRemaining$ | async }}</span>
+      <span>Discard: {{ discardCount }}</span>
+    </div>
+  </div>

@@ -1,0 +1,125 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: linear-gradient(145deg, #2a2a3e, #1a1a2e);
+  border: 2px solid #4a4a6a;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  min-width: 280px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal__title {
+  font-size: 1.5rem;
+  color: #eee;
+  margin-bottom: 0.5rem;
+  font-family: Georgia, serif;
+}
+
+.modal__desc {
+  color: #aaa;
+  margin-bottom: 0.5rem;
+}
+
+.modal__hint {
+  font-size: 0.85rem;
+  color: #8a8aff;
+  margin-bottom: 0.5rem;
+}
+
+.modal__weapon-details {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 0.75rem;
+
+  p { margin: 0.25rem 0; }
+}
+
+.modal__warning {
+  color: #ff8a8a !important;
+}
+
+.modal__current {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.modal__gold {
+  font-size: 1.25rem;
+  color: #d4af37;
+  margin: 1rem 0;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.modal__btn {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #3a3a4a, #2a2a3a);
+  color: #ccc;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(145deg, #4a4a5a, #3a3a4a);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.modal__btn--primary {
+  background: linear-gradient(145deg, #4a6a4a, #3a5a3a);
+  border-color: #5a8a5a;
+  color: #cfc;
+}
+
+.modal__btn--escape {
+  background: linear-gradient(145deg, #6a6a3a, #5a5a2a);
+  border-color: #8a8a4a;
+  color: #ffc;
+}
+
+.modal__btn--danger {
+  background: linear-gradient(145deg, #5a3a3a, #4a2a2a);
+  border-color: #7a4a4a;
+  color: #fcc;
+}
